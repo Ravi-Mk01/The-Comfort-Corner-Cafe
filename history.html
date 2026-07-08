@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order History - The Comfort Corner Cafe</title>
+  <!-- Google Fonts - Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top w-100">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-cup-hot-fill me-2 text-primary-coffee"></i>Comfort<span>Corner</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="bi bi-list fs-2 text-primary-coffee"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#about">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center">
+          <div id="navAuthSection" class="d-flex align-items-center"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header Banner -->
+  <header class="page-header-panel">
+    <div class="container">
+      <h1>My Order History</h1>
+      <ul class="breadcrumb-custom">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li class="active">Orders</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="py-5 bg-cream">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Sidebar Navigation -->
+        <aside class="col-lg-4">
+          <div class="profile-sidebar">
+            <div class="profile-avatar-wrap">
+              <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=300&auto=format&fit=crop" alt="User Profile">
+            </div>
+            <h5 class="fw-bold text-primary-coffee mb-1" id="historySidebarName">User FullName</h5>
+            <p class="small text-muted mb-4" id="historySidebarEmail">user@example.com</p>
+
+            <nav class="profile-nav">
+              <a href="profile.html" class="profile-nav-link">
+                <i class="bi bi-person"></i> <span>Personal Details</span>
+              </a>
+              <a href="history.html" class="profile-nav-link active">
+                <i class="bi bi-clock-history"></i> <span>Order History</span>
+              </a>
+              <hr class="my-3 opacity-10">
+              <a href="#" class="profile-nav-link text-danger" id="historyLogoutBtn">
+                <i class="bi bi-box-arrow-right"></i> <span>Sign Out</span>
+              </a>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Main Orders List -->
+        <section class="col-lg-8">
+          <div class="profile-card">
+            <h4 class="fw-bold text-primary-coffee mb-4">Past Orders</h4>
+            
+            <div id="historyOrdersContainer" class="d-flex flex-column gap-3">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Empty Orders State -->
+            <div class="text-center py-5 d-none" id="emptyOrdersPanel">
+              <i class="bi bi-journal-x fs-1 text-muted"></i>
+              <h5 class="mt-3 fw-bold">No Orders Yet</h5>
+              <p class="text-muted small">You haven't placed any orders with us yet. Start ordering delicious food now!</p>
+              <a href="menu.html" class="btn btn-coffee px-4 mt-2">Explore Menu</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-custom">
+    <div class="container text-center small">
+      <p class="mb-0">&copy; 2026 The Comfort Corner Cafe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Application JS Core -->
+  <script src="js/main.js"></script>
+
+  <!-- History Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Guard Check: User logged in
+      const activeUser = JSON.parse(localStorage.getItem("active_user"));
+      if (!activeUser) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      // Populate sidebar details
+      document.getElementById("historySidebarName").textContent = activeUser.fullName;
+      document.getElementById("historySidebarEmail").textContent = activeUser.email;
+
+      function renderOrders() {
+        const orders = JSON.parse(localStorage.getItem("orders") || "[]");
+        const container = document.getElementById("historyOrdersContainer");
+        const emptyPanel = document.getElementById("emptyOrdersPanel");
+
+        if (orders.length === 0) {
+          container.innerHTML = '';
+          emptyPanel.classList.remove("d-none");
+          return;
+        }
+
+        emptyPanel.classList.add("d-none");
+        
+        container.innerHTML = orders.map(order => {
+          let badgeClass = "bg-warning-subtle text-warning";
+          if (order.status === "Delivered") badgeClass = "bg-success-subtle text-success border border-success-subtle";
+          else if (order.status === "Rejected") badgeClass = "bg-danger-subtle text-danger border border-danger-subtle";
+          else if (order.status === "Ready" || order.status === "Preparing") badgeClass = "bg-info-subtle text-info border border-info-subtle";
+          else if (order.status === "Accepted") badgeClass = "bg-primary-subtle text-primary border border-primary-subtle";
+
+          const itemsHtml = order.items.map(item => `
+            <div class="d-flex justify-content-between text-muted small py-1">
+              <span>${item.name} <strong class="text-dark">x ${item.quantity}</strong></span>
+              <span>₹${(item.price * item.quantity).toFixed(2)}</span>
+            </div>
+          `).join('');
+
+          return `
+            <div class="order-history-card">
+              <div class="order-header-row d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                  <span class="text-muted small">Order ID: </span>
+                  <strong class="text-primary-coffee font-monospace">${order.orderId}</strong>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge ${badgeClass} font-monospace">${order.status}</span>
+                  <span class="small text-muted">${new Date(order.date).toLocaleDateString()}</span>
+                </div>
+              </div>
+              <div class="p-3 bg-white">
+                <div class="border-bottom pb-2">
+                  ${itemsHtml}
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-2">
+                  <button class="btn btn-sm btn-outline-coffee py-1 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#col_${order.orderId}" aria-expanded="false" aria-controls="col_${order.orderId}">
+                    View Details
+                  </button>
+                  <div>
+                    <span class="text-muted small me-2">Grand Total: </span>
+                    <strong class="text-primary-coffee fs-5">₹${order.total.toFixed(2)}</strong>
+                  </div>
+                </div>
+
+                <!-- Collapse details block -->
+                <div class="collapse mt-3" id="col_${order.orderId}">
+                  <div class="p-3 bg-light rounded small border border-light-subtle">
+                    <div class="row g-2">
+                      <div class="col-6">
+                        <strong class="d-block text-muted">Subtotal:</strong>
+                        <span>₹${order.subtotal.toFixed(2)}</span>
+                      </div>
+                      <div class="col-6">
+                        <strong class="d-block text-muted">GST Tax (5%):</strong>
+                        <span>₹${order.tax.toFixed(2)}</span>
+                      </div>
+                      <div class="col-6 mt-2">
+                        <strong class="d-block text-muted">Delivery Charges:</strong>
+                        <span>₹${order.delivery.toFixed(2)}</span>
+                      </div>
+                      <div class="col-6 mt-2">
+                        <strong class="d-block text-muted">Payment Mode:</strong>
+                        <span>${order.payment}</span>
+                      </div>
+                      <div class="col-12 mt-2 border-top pt-2">
+                        <strong class="d-block text-muted">Delivery Address:</strong>
+                        <span class="text-dark">${order.address}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Logout handler
+      document.getElementById("historyLogoutBtn").addEventListener("click", (e) => {
+        e.preventDefault();
+        localStorage.setItem("active_user", null);
+        window.location.href = "index.html";
+      });
+
+      renderOrders();
+    });
+  </script>
+</body>
+</html>

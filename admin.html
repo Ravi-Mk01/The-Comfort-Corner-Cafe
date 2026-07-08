@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - The Comfort Corner Cafe</title>
+  <!-- Google Fonts - Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <!-- Admin Sidebar -->
+  <aside class="admin-sidebar shadow-sm">
+    <div class="sidebar-brand">
+      <i class="bi bi-shield-lock-fill me-2 text-accent-coffee"></i><span class="sidebar-brand-text">Comfort</span><span>Admin</span>
+    </div>
+    
+    <nav class="nav flex-column mt-4">
+      <a class="nav-link active admin-pane-trigger" href="#" data-pane="paneDashboard">
+        <i class="bi bi-speedometer2"></i> <span>Dashboard</span>
+      </a>
+      <a class="nav-link admin-pane-trigger" href="#" data-pane="paneOrders">
+        <i class="bi bi-bag-check"></i> <span>Orders</span>
+      </a>
+      <a class="nav-link admin-pane-trigger" href="#" data-pane="paneFoodItems">
+        <i class="bi bi-egg-fried"></i> <span>Food Items</span>
+      </a>
+      <a class="nav-link admin-pane-trigger" href="#" data-pane="paneCategories">
+        <i class="bi bi-grid"></i> <span>Categories</span>
+      </a>
+      <a class="nav-link admin-pane-trigger" href="#" data-pane="paneUsers">
+        <i class="bi bi-people"></i> <span>Users</span>
+      </a>
+      <hr class="my-3 opacity-10 mx-3 text-white">
+      <a class="nav-link text-danger" href="#" id="adminSignOutBtn">
+        <i class="bi bi-box-arrow-right"></i> <span>Logout</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Admin Main Content Wrapper -->
+  <main class="admin-content-wrapper">
+    <div class="container-fluid">
+      
+      <!-- HEADER ROW -->
+      <header class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+        <div>
+          <h4 class="fw-bold text-dark mb-1" id="paneTitle">Admin Dashboard</h4>
+          <p class="small text-muted mb-0">Management panel for The Comfort Corner Cafe operations</p>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <span class="small text-muted font-monospace"><i class="bi bi-clock me-1"></i> 2026-07-08</span>
+          <a href="index.html" class="btn btn-sm btn-outline-coffee"><i class="bi bi-eye"></i> View Website</a>
+        </div>
+      </header>
+
+      <!-- ALERT FOR NOTIFICATIONS -->
+      <div id="adminAlertContainer"></div>
+
+      <!-- ================= PANE: DASHBOARD ================= -->
+      <section class="admin-pane" id="paneDashboard">
+        <!-- Stats Cards Row -->
+        <div class="row g-4 mb-5">
+          <div class="col-sm-6 col-xl-3">
+            <div class="admin-stat-card card">
+              <div class="d-flex align-items-center justify-content-between">
+                <div>
+                  <h6 class="text-muted small fw-medium mb-1">Total Users</h6>
+                  <h3 class="fw-bold text-dark mb-0" id="statUsersCount">0</h3>
+                </div>
+                <div class="admin-stat-icon bg-primary-soft text-primary-coffee">
+                  <i class="bi bi-people"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="admin-stat-card card">
+              <div class="d-flex align-items-center justify-content-between">
+                <div>
+                  <h6 class="text-muted small fw-medium mb-1">Total Orders</h6>
+                  <h3 class="fw-bold text-dark mb-0" id="statOrdersCount">0</h3>
+                </div>
+                <div class="admin-stat-icon bg-info-subtle text-info">
+                  <i class="bi bi-bag"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="admin-stat-card card">
+              <div class="d-flex align-items-center justify-content-between">
+                <div>
+                  <h6 class="text-muted small fw-medium mb-1">Total Revenue</h6>
+                  <h3 class="fw-bold text-dark mb-0" id="statRevenueAmount">₹0.00</h3>
+                </div>
+                <div class="admin-stat-icon bg-success-subtle text-success">
+                  <i class="bi bi-currency-rupee"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="admin-stat-card card">
+              <div class="d-flex align-items-center justify-content-between">
+                <div>
+                  <h6 class="text-muted small fw-medium mb-1">Pending Orders</h6>
+                  <h3 class="fw-bold text-dark mb-0" id="statPendingOrders">0</h3>
+                </div>
+                <div class="admin-stat-icon bg-warning-subtle text-warning">
+                  <i class="bi bi-hourglass-split"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Actions grid -->
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm p-4">
+              <h5 class="fw-bold text-primary-coffee mb-4">Latest Orders Queue</h5>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                  <thead>
+                    <tr class="table-light">
+                      <th>Order ID</th>
+                      <th>Date</th>
+                      <th>Total</th>
+                      <th>Payment</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboardOrdersTableBody">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+              <h5 class="fw-bold text-primary-coffee mb-3">Kitchen Quick Stats</h5>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center py-3 bg-transparent">
+                  <span>Preparing Items</span>
+                  <span class="badge bg-info text-white rounded-pill px-2.5" id="statsPreparing">0</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center py-3 bg-transparent">
+                  <span>Ready for pickup</span>
+                  <span class="badge bg-success text-white rounded-pill px-2.5" id="statsReady">0</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center py-3 bg-transparent">
+                  <span>Delivered overall</span>
+                  <span class="badge bg-secondary text-white rounded-pill px-2.5" id="statsDelivered">0</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PANE: ORDERS ================= -->
+      <section class="admin-pane d-none" id="paneOrders">
+        <div class="card border-0 shadow-sm p-4">
+          <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <h5 class="fw-bold text-primary-coffee mb-0">Manage Customers Checkout Queue</h5>
+            <div style="width: 250px;">
+              <input type="text" class="form-control form-control-sm" id="searchOrdersInput" placeholder="Search Order ID...">
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr class="table-light">
+                  <th>Order ID</th>
+                  <th>Customer Info</th>
+                  <th>Order Items</th>
+                  <th>Amount</th>
+                  <th>Payment</th>
+                  <th>Status Action</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PANE: FOOD ITEMS ================= -->
+      <section class="admin-pane d-none" id="paneFoodItems">
+        <div class="card border-0 shadow-sm p-4">
+          <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <h5 class="fw-bold text-primary-coffee mb-0">Manage Menu Food Items</h5>
+            <div class="d-flex gap-2">
+              <input type="text" class="form-control form-control-sm" id="searchFoodInput" placeholder="Search Item..." style="width: 200px;">
+              <button class="btn btn-sm btn-accent" data-bs-toggle="modal" data-bs-target="#addFoodItemModal">
+                <i class="bi bi-plus-circle me-1"></i> Add Food Item
+              </button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr class="table-light">
+                  <th>Image</th>
+                  <th>Product Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Rating</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="foodTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PANE: CATEGORIES ================= -->
+      <section class="admin-pane d-none" id="paneCategories">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm p-4">
+              <h5 class="fw-bold text-primary-coffee mb-4">Saved Food Categories</h5>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                  <thead>
+                    <tr class="table-light">
+                      <th>Category Name</th>
+                      <th>Icon Class</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="categoriesTableBody">
+                    <!-- Rendered dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm p-4">
+              <h5 class="fw-bold text-primary-coffee mb-3">Add New Category</h5>
+              <form id="addCategoryForm">
+                <div class="mb-3">
+                  <label class="form-label small text-muted">Category Title</label>
+                  <input type="text" class="form-control" id="newCatName" required placeholder="e.g. Crepes">
+                </div>
+                <div class="mb-4">
+                  <label class="form-label small text-muted">Bootstrap Icon class</label>
+                  <input type="text" class="form-control" id="newCatIcon" required placeholder="e.g. bi-egg-fried">
+                </div>
+                <button type="submit" class="btn btn-coffee w-100 py-2 fw-semibold">Save Category</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PANE: USERS ================= -->
+      <section class="admin-pane d-none" id="paneUsers">
+        <div class="card border-0 shadow-sm p-4">
+          <h5 class="fw-bold text-primary-coffee mb-4">Manage System Users</h5>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr class="table-light">
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Role</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MODAL: ADD FOOD ITEM -->
+  <div class="modal fade" id="addFoodItemModal" tabindex="-1" aria-labelledby="addFoodLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0">
+        <div class="modal-header bg-primary-coffee text-white">
+          <h5 class="modal-title fw-bold" id="addFoodLabel">Add New Menu Dish</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="addFoodForm">
+          <div class="modal-body p-4">
+            <div class="mb-3">
+              <label class="form-label small text-muted">Dish Title</label>
+              <input type="text" class="form-control" id="foodName" required placeholder="Vanilla Milkshake">
+            </div>
+            
+            <div class="row mb-3">
+              <div class="col-6">
+                <label class="form-label small text-muted">Category</label>
+                <select class="form-select" id="foodCategory" required>
+                  <!-- Categories populated dynamically -->
+                </select>
+              </div>
+              <div class="col-6">
+                <label class="form-label small text-muted">Price (₹)</label>
+                <input type="number" step="1" class="form-control" id="foodPrice" required placeholder="150">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small text-muted">Image URL (Optional)</label>
+              <input type="url" class="form-control" id="foodImage" placeholder="https://images.unsplash.com/...">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small text-muted">Description Tag</label>
+              <input type="text" class="form-control" id="foodTag" placeholder="e.g. Chef Choice, Popular">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small text-muted">Brief Description</label>
+              <textarea class="form-control" id="foodDesc" rows="3" required placeholder="Enter ingredient details..."></textarea>
+            </div>
+            
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" role="switch" id="foodAvailable" checked>
+              <label class="form-check-label small text-muted" for="foodAvailable">Available in stock</label>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-accent px-4">Save Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Admin Script Control logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Security Check: Only admin allowed
+      const activeUser = JSON.parse(localStorage.getItem("active_user"));
+      if (!activeUser || activeUser.email !== "admin@example.com") {
+        alert("Unauthorized access! Administrative privilege required.");
+        window.location.href = "index.html";
+        return;
+      }
+
+      // Pane Switch logic
+      const links = document.querySelectorAll(".admin-pane-trigger");
+      const panes = document.querySelectorAll(".admin-pane");
+      const paneTitleText = document.getElementById("paneTitle");
+
+      links.forEach(link => {
+        link.addEventListener("click", function(e) {
+          e.preventDefault();
+          links.forEach(l => l.classList.remove("active"));
+          panes.forEach(p => p.classList.add("d-none"));
+
+          this.classList.add("active");
+          const activePaneId = this.getAttribute("data-pane");
+          document.getElementById(activePaneId).classList.remove("d-none");
+
+          // Update header title
+          const paneLabel = this.querySelector("span").textContent;
+          paneTitleText.textContent = `Admin ${paneLabel}`;
+
+          // Re-trigger specific renders to keep accurate
+          renderState();
+        });
+      });
+
+      // Render all stats and tables
+      function renderState() {
+        // Load data from memory
+        const db = JSON.parse(localStorage.getItem("food_db") || "[]");
+        const orders = JSON.parse(localStorage.getItem("orders") || "[]");
+        const users = JSON.parse(localStorage.getItem("users") || "[]");
+        const reviews = JSON.parse(localStorage.getItem("reviews_db") || "[]");
+
+        // 1. Dashboard stats calculations
+        document.getElementById("statUsersCount").textContent = users.length;
+        document.getElementById("statOrdersCount").textContent = orders.length;
+
+        const revVal = orders.reduce((sum, o) => sum + (o.status !== "Rejected" ? o.total : 0), 0);
+        document.getElementById("statRevenueAmount").textContent = `₹${revVal.toFixed(2)}`;
+
+        const pending = orders.filter(o => o.status === "Pending").length;
+        document.getElementById("statPendingOrders").textContent = pending;
+
+        document.getElementById("statsPreparing").textContent = orders.filter(o => o.status === "Preparing").length;
+        document.getElementById("statsReady").textContent = orders.filter(o => o.status === "Ready").length;
+        document.getElementById("statsDelivered").textContent = orders.filter(o => o.status === "Delivered").length;
+
+        // Populate Dashboard short orders table
+        const dashOrdersTable = document.getElementById("dashboardOrdersTableBody");
+        if (dashOrdersTable) {
+          dashOrdersTable.innerHTML = orders.slice(0, 5).map(o => {
+            let badgeClass = "bg-warning-subtle text-warning";
+            if (o.status === "Delivered") badgeClass = "bg-success-subtle text-success";
+            else if (o.status === "Rejected") badgeClass = "bg-danger-subtle text-danger";
+            else if (o.status === "Ready") badgeClass = "bg-info-subtle text-info";
+            return `
+              <tr>
+                <td class="fw-semibold text-primary-coffee font-monospace">${o.orderId}</td>
+                <td>${new Date(o.date).toLocaleDateString()}</td>
+                <td class="fw-bold">₹${o.total.toFixed(2)}</td>
+                <td>${o.payment}</td>
+                <td><span class="badge ${badgeClass}">${o.status}</span></td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        // 2. Orders Pane rendering
+        const searchOrdersText = document.getElementById("searchOrdersInput").value.trim().toLowerCase();
+        let filteredOrders = orders;
+        if (searchOrdersText) {
+          filteredOrders = orders.filter(o => o.orderId.toLowerCase().includes(searchOrdersText));
+        }
+
+        const ordersTable = document.getElementById("ordersTableBody");
+        if (ordersTable) {
+          ordersTable.innerHTML = filteredOrders.map(o => {
+            const items = o.items.map(i => `${i.name} (${i.quantity})`).join(", ");
+            return `
+              <tr>
+                <td class="fw-bold font-monospace text-primary-coffee">${o.orderId}</td>
+                <td>
+                  <div class="small">
+                    <strong>Address:</strong> ${o.address}<br>
+                  </div>
+                </td>
+                <td class="small" title="${items}" style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                  ${items}
+                </td>
+                <td class="fw-bold">₹${o.total.toFixed(2)}</td>
+                <td class="small">${o.payment}</td>
+                <td>
+                  <select class="form-select form-select-sm status-dropdown" data-id="${o.orderId}">
+                    <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                    <option value="Accepted" ${o.status === 'Accepted' ? 'selected' : ''}>Accepted</option>
+                    <option value="Rejected" ${o.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
+                    <option value="Preparing" ${o.status === 'Preparing' ? 'selected' : ''}>Preparing</option>
+                    <option value="Ready" ${o.status === 'Ready' ? 'selected' : ''}>Ready</option>
+                    <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                  </select>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-outline-danger" onclick="deleteOrder('${o.orderId}')"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+          // Bind dropdown updates
+          document.querySelectorAll(".status-dropdown").forEach(sel => {
+            sel.addEventListener("change", function() {
+              const orderId = this.getAttribute("data-id");
+              const nextStatus = this.value;
+              updateOrderStatus(orderId, nextStatus);
+            });
+          });
+        }
+
+        // 3. Food Items Pane rendering
+        const searchFoodText = document.getElementById("searchFoodInput").value.trim().toLowerCase();
+        let filteredFood = db;
+        if (searchFoodText) {
+          filteredFood = db.filter(f => f.name.toLowerCase().includes(searchFoodText) || f.category.toLowerCase().includes(searchFoodText));
+        }
+
+        const foodTable = document.getElementById("foodTableBody");
+        if (foodTable) {
+          foodTable.innerHTML = filteredFood.map(f => `
+            <tr>
+              <td>
+                <img src="${f.image}" class="rounded" style="width: 50px; height: 50px; object-fit: cover;">
+              </td>
+              <td class="fw-semibold">${f.name}</td>
+              <td class="small">${f.category}</td>
+              <td class="fw-bold text-primary-coffee">₹${f.price.toFixed(2)}</td>
+              <td><span class="text-warning"><i class="bi bi-star-fill me-1"></i>${f.rating}</span></td>
+              <td>
+                <span class="badge ${f.available ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'}">
+                  ${f.available ? 'Active' : 'Out of Stock'}
+                </span>
+              </td>
+              <td>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-sm btn-outline-coffee" onclick="toggleFoodStock(${f.id})">
+                    <i class="bi ${f.available ? 'bi-x-circle' : 'bi-check-circle'}"></i> Toggle
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger" onclick="deleteFoodProduct(${f.id})">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `).join('');
+        }
+
+        // 4. Categories Pane rendering
+        const categoriesTable = document.getElementById("categoriesTableBody");
+        if (categoriesTable && typeof CATEGORIES !== "undefined") {
+          categoriesTable.innerHTML = CATEGORIES.map(cat => `
+            <tr>
+              <td class="fw-semibold">${cat.name}</td>
+              <td><code class="text-accent-coffee">${cat.icon}</code></td>
+              <td><span class="badge bg-success-subtle text-success">Active</span></td>
+              <td>
+                <button class="btn btn-sm btn-outline-danger" disabled title="Default category cannot be deleted"><i class="bi bi-trash"></i></button>
+              </td>
+            </tr>
+          `).join('');
+        }
+
+        // 5. Users Pane rendering
+        const usersTable = document.getElementById("usersTableBody");
+        if (usersTable) {
+          usersTable.innerHTML = users.map(u => `
+            <tr>
+              <td class="fw-semibold">${u.fullName}</td>
+              <td>${u.email}</td>
+              <td>${u.phone || 'N/A'}</td>
+              <td><span class="badge ${u.email === 'admin@example.com' ? 'bg-danger' : 'bg-secondary'}">${u.email === 'admin@example.com' ? 'Admin' : 'Customer'}</span></td>
+              <td>
+                <button class="btn btn-sm btn-outline-danger" onclick="deleteUserRecord('${u.email}')" ${u.email === 'admin@example.com' ? 'disabled' : ''}>
+                  <i class="bi bi-trash"></i> Remove
+                </button>
+              </td>
+            </tr>
+          `).join('');
+        }
+
+        // Populate Add Food Item Modal Categories selector
+        const catSelect = document.getElementById("foodCategory");
+        if (catSelect) {
+          catSelect.innerHTML = CATEGORIES.map(cat => `<option value="${cat.name}">${cat.name}</option>`).join('');
+        }
+      }
+
+      // Action updates
+      function updateOrderStatus(orderId, nextStatus) {
+        const orders = JSON.parse(localStorage.getItem("orders") || "[]");
+        const idx = orders.findIndex(o => o.orderId === orderId);
+        if (idx > -1) {
+          orders[idx].status = nextStatus;
+          localStorage.setItem("orders", JSON.stringify(orders));
+          showAdminNotification("success", `Order ${orderId} updated to status "${nextStatus}"`);
+          renderState();
+        }
+      }
+
+      window.deleteOrder = function(orderId) {
+        if (confirm(`Are you sure you want to remove order record ${orderId}?`)) {
+          let orders = JSON.parse(localStorage.getItem("orders") || "[]");
+          orders = orders.filter(o => o.orderId !== orderId);
+          localStorage.setItem("orders", JSON.stringify(orders));
+          showAdminNotification("warning", `Order record ${orderId} has been deleted.`);
+          renderState();
+        }
+      };
+
+      window.toggleFoodStock = function(id) {
+        const db = JSON.parse(localStorage.getItem("food_db") || "[]");
+        const idx = db.findIndex(f => f.id === id);
+        if (idx > -1) {
+          db[idx].available = !db[idx].available;
+          localStorage.setItem("food_db", JSON.stringify(db));
+          showAdminNotification("success", `Toggled availability status for ${db[idx].name}`);
+          renderState();
+        }
+      };
+
+      window.deleteFoodProduct = function(id) {
+        if (confirm("Are you sure you want to delete this menu dish?")) {
+          let db = JSON.parse(localStorage.getItem("food_db") || "[]");
+          const item = db.find(f => f.id === id);
+          db = db.filter(f => f.id !== id);
+          localStorage.setItem("food_db", JSON.stringify(db));
+          showAdminNotification("warning", `Product ${item ? item.name : ''} deleted.`);
+          renderState();
+        }
+      };
+
+      window.deleteUserRecord = function(email) {
+        if (confirm(`Remove user record for ${email}?`)) {
+          let users = JSON.parse(localStorage.getItem("users") || "[]");
+          users = users.filter(u => u.email !== email);
+          localStorage.setItem("users", JSON.stringify(users));
+          showAdminNotification("warning", `User record ${email} removed.`);
+          renderState();
+        }
+      };
+
+      // Add category submission
+      document.getElementById("addCategoryForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("newCatName").value.trim();
+        const icon = document.getElementById("newCatIcon").value.trim();
+
+        if (CATEGORIES.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+          alert("This category already exists!");
+          return;
+        }
+
+        CATEGORIES.push({ name, icon });
+        showAdminNotification("success", `New category "${name}" saved!`);
+        document.getElementById("addCategoryForm").reset();
+        renderState();
+      });
+
+      // Add food item submission
+      document.getElementById("addFoodForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("foodName").value.trim();
+        const category = document.getElementById("foodCategory").value;
+        const price = parseFloat(document.getElementById("foodPrice").value);
+        let image = document.getElementById("foodImage").value.trim();
+        const tag = document.getElementById("foodTag").value.trim();
+        const desc = document.getElementById("foodDesc").value.trim();
+        const available = document.getElementById("foodAvailable").checked;
+
+        if (!image) {
+          image = "https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=600&auto=format&fit=crop";
+        }
+
+        const db = JSON.parse(localStorage.getItem("food_db") || "[]");
+        const nextId = db.reduce((max, item) => item.id > max ? item.id : max, 0) + 1;
+
+        const newDish = {
+          id: nextId,
+          name,
+          category,
+          price,
+          rating: 5.0,
+          reviewsCount: 1,
+          image,
+          available,
+          tag,
+          desc
+        };
+
+        db.push(newDish);
+        localStorage.setItem("food_db", JSON.stringify(db));
+
+        const modalEl = document.getElementById("addFoodItemModal");
+        const modal = bootstrap.Modal.getInstance(modalEl);
+        modal.hide();
+
+        document.getElementById("addFoodForm").reset();
+        showAdminNotification("success", `Product "${name}" added to menu!`);
+        renderState();
+      });
+
+      document.getElementById("searchOrdersInput").addEventListener("input", renderState);
+      document.getElementById("searchFoodInput").addEventListener("input", renderState);
+
+      function showAdminNotification(type, message) {
+        const container = document.getElementById("adminAlertContainer");
+        if (container) {
+          container.innerHTML = `
+            <div class="alert alert-${type} alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
+              <i class="bi bi-info-circle me-1"></i> ${message}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          `;
+          setTimeout(() => {
+            const alertEl = container.querySelector(".alert");
+            if (alertEl) {
+              const bAlert = bootstrap.Alert.getInstance(alertEl) || new bootstrap.Alert(alertEl);
+              bAlert.close();
+            }
+          }, 3000);
+        }
+      }
+
+      document.getElementById("adminSignOutBtn").addEventListener("click", (e) => {
+        e.preventDefault();
+        localStorage.setItem("active_user", null);
+        window.location.href = "index.html";
+      });
+
+      renderState();
+    });
+  </script>
+</body>
+</html>

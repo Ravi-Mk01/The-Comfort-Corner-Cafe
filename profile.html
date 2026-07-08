@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - The Comfort Corner Cafe</title>
+  <!-- Google Fonts - Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top w-100">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-cup-hot-fill me-2 text-primary-coffee"></i>Comfort<span>Corner</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="bi bi-list fs-2 text-primary-coffee"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#about">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center">
+          <div id="navAuthSection" class="d-flex align-items-center"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header Banner -->
+  <header class="page-header-panel">
+    <div class="container">
+      <h1>My Account Profile</h1>
+      <ul class="breadcrumb-custom">
+        <li><a href="index.html">Home</a></li>
+        <li class="active">Profile</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="py-5 bg-cream">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Sidebar Navigation -->
+        <aside class="col-lg-4">
+          <div class="profile-sidebar">
+            <div class="profile-avatar-wrap">
+              <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=300&auto=format&fit=crop" alt="User Profile" id="profileSidebarAvatar">
+            </div>
+            <h5 class="fw-bold text-primary-coffee mb-1" id="profileSidebarName">User FullName</h5>
+            <p class="small text-muted mb-4" id="profileSidebarEmail">user@example.com</p>
+
+            <nav class="profile-nav">
+              <a href="profile.html" class="profile-nav-link active">
+                <i class="bi bi-person"></i> <span>Personal Details</span>
+              </a>
+              <a href="history.html" class="profile-nav-link">
+                <i class="bi bi-clock-history"></i> <span>Order History</span>
+              </a>
+              <hr class="my-3 opacity-10">
+              <a href="#" class="profile-nav-link text-danger" id="profileLogoutBtn">
+                <i class="bi bi-box-arrow-right"></i> <span>Sign Out</span>
+              </a>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Main Settings Form -->
+        <section class="col-lg-8">
+          <div class="profile-card mb-4">
+            <h4 class="fw-bold text-primary-coffee mb-4">Personal Information</h4>
+            <div id="profileAlertContainer"></div>
+            
+            <form id="profileSettingsForm">
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label for="profName" class="form-label small text-muted">Full Name</label>
+                  <input type="text" class="form-control py-2" id="profName" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="profPhone" class="form-label small text-muted">Phone Number</label>
+                  <input type="tel" class="form-control py-2" id="profPhone" required>
+                </div>
+                <div class="col-md-12">
+                  <label for="profEmail" class="form-label small text-muted">Email Address (Cannot change)</label>
+                  <input type="email" class="form-control py-2" id="profEmail" disabled>
+                </div>
+              </div>
+
+              <div class="border-top pt-4 text-end">
+                <button type="submit" class="btn btn-coffee px-5 py-2 fw-semibold">Save Profile Changes</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Shortcuts/Summary Widgets -->
+          <div class="row g-4">
+            <!-- Addresses Summary widget -->
+            <div class="col-md-6">
+              <div class="profile-card h-100 p-4">
+                <h6 class="fw-bold text-primary-coffee mb-3 d-flex justify-content-between align-items-center">
+                  <span>Saved Places</span>
+                </h6>
+                <div class="d-flex flex-column gap-2" id="profileAddressesWidget">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Orders Summary widget -->
+            <div class="col-md-6">
+              <div class="profile-card h-100 p-4">
+                <h6 class="fw-bold text-primary-coffee mb-3 d-flex justify-content-between align-items-center">
+                  <span>Recent Order</span>
+                  <a href="history.html" class="small text-accent-coffee text-decoration-none">View All</a>
+                </h6>
+                <div id="profileRecentOrderWidget">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-custom">
+    <div class="container text-center small">
+      <p class="mb-0">&copy; 2026 The Comfort Corner Cafe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Application JS Core -->
+  <script src="js/main.js"></script>
+
+  <!-- Profile Settings logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Guard Check: User logged in
+      const activeUser = JSON.parse(localStorage.getItem("active_user"));
+      if (!activeUser) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      // Populate form and sidebar details
+      document.getElementById("profileSidebarName").textContent = activeUser.fullName;
+      document.getElementById("profileSidebarEmail").textContent = activeUser.email;
+      
+      const formName = document.getElementById("profName");
+      const formPhone = document.getElementById("profPhone");
+      const formEmail = document.getElementById("profEmail");
+
+      formName.value = activeUser.fullName;
+      formPhone.value = activeUser.phone;
+      formEmail.value = activeUser.email;
+
+      // Handle Form Submit
+      document.getElementById("profileSettingsForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const updatedName = formName.value.trim();
+        const updatedPhone = formPhone.value.trim();
+
+        activeUser.fullName = updatedName;
+        activeUser.phone = updatedPhone;
+        localStorage.setItem("active_user", JSON.stringify(activeUser));
+
+        const users = JSON.parse(localStorage.getItem("users") || "[]");
+        const idx = users.findIndex(u => u.email === activeUser.email);
+        if (idx > -1) {
+          users[idx].fullName = updatedName;
+          users[idx].phone = updatedPhone;
+          localStorage.setItem("users", JSON.stringify(users));
+        }
+
+        document.getElementById("profileSidebarName").textContent = updatedName;
+
+        const alertBox = document.getElementById("profileAlertContainer");
+        alertBox.innerHTML = `
+          <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm" role="alert">
+            <i class="bi bi-check-circle me-1"></i> Profile details updated successfully!
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        `;
+      });
+
+      // Populate Saved Places summary widget
+      const addresses = JSON.parse(localStorage.getItem("addresses") || "[]");
+      const addressWidget = document.getElementById("profileAddressesWidget");
+      if (addressWidget) {
+        if (addresses.length === 0) {
+          addressWidget.innerHTML = '<p class="small text-muted mb-0">No addresses saved yet.</p>';
+        } else {
+          addressWidget.innerHTML = addresses.slice(0, 2).map(addr => `
+            <div class="bg-light p-2 rounded small border border-light-subtle">
+              <strong class="text-primary-coffee font-monospace d-block" style="font-size: 0.75rem;">${addr.name} ${addr.isDefault ? '(Default)' : ''}</strong>
+              <span class="text-muted d-block text-truncate mt-0.5">${addr.street}, ${addr.city}</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      // Populate Recent Order widget
+      const orders = JSON.parse(localStorage.getItem("orders") || "[]");
+      const recentWidget = document.getElementById("profileRecentOrderWidget");
+      if (recentWidget) {
+        if (orders.length === 0) {
+          recentWidget.innerHTML = '<p class="small text-muted mb-0">No past orders found.</p>';
+        } else {
+          const lastOrder = orders[0];
+          let statusBadgeClass = "bg-warning-subtle text-warning";
+          if (lastOrder.status === "Delivered") statusBadgeClass = "bg-success-subtle text-success";
+          else if (lastOrder.status === "Rejected") statusBadgeClass = "bg-danger-subtle text-danger";
+
+          const itemsText = lastOrder.items.map(i => i.name).join(", ");
+
+          recentWidget.innerHTML = `
+            <div class="bg-light p-3 rounded border border-light-subtle">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-bold font-monospace text-primary-coffee" style="font-size: 0.85rem;">${lastOrder.orderId}</span>
+                <span class="badge ${statusBadgeClass} rounded-pill font-monospace" style="font-size: 0.7rem;">${lastOrder.status}</span>
+              </div>
+              <p class="small text-muted text-truncate mb-2" title="${itemsText}">${itemsText}</p>
+              <div class="d-flex justify-content-between align-items-center border-top pt-2 mt-1">
+                <span class="small text-muted">${new Date(lastOrder.date).toLocaleDateString()}</span>
+                <span class="fw-bold text-dark small">₹${lastOrder.total.toFixed(2)}</span>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // Logout handler
+      document.getElementById("profileLogoutBtn").addEventListener("click", (e) => {
+        e.preventDefault();
+        localStorage.setItem("active_user", null);
+        window.location.href = "index.html";
+      });
+
+    });
+  </script>
+</body>
+</html>

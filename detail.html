@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - The Comfort Corner Cafe</title>
+  <!-- Google Fonts - Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top w-100">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-cup-hot-fill me-2 text-primary-coffee"></i>Comfort<span>Corner</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="bi bi-list fs-2 text-primary-coffee"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#about">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center">
+          <div id="navAuthSection" class="d-flex align-items-center"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header Banner -->
+  <header class="page-header-panel">
+    <div class="container">
+      <h1 id="headerFoodName">Product Details</h1>
+      <ul class="breadcrumb-custom">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li class="active" id="breadcrumbFoodName">Details</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="row g-5">
+        <!-- Image Column -->
+        <div class="col-lg-6">
+          <div class="about-image-wrapper">
+            <img src="" id="detailFoodImage" alt="Food Image" class="w-100" style="max-height: 480px; object-fit: cover;">
+            <span class="badge-tag" id="detailFoodTag" style="top: 20px; right: 20px; font-size: 0.9rem; padding: 6px 12px;"></span>
+          </div>
+        </div>
+
+        <!-- Info Column -->
+        <div class="col-lg-6">
+          <div class="d-flex flex-column h-100">
+            <div class="mb-3">
+              <span class="badge bg-primary-soft text-primary-coffee px-3 py-2 rounded-pill fw-semibold" id="detailFoodCategory">Category</span>
+            </div>
+            
+            <h1 class="fw-bold text-primary-coffee mb-2" id="detailFoodName">Item Name</h1>
+            
+            <div class="d-flex align-items-center mb-4">
+              <span class="rating-stars me-2 fs-5" id="detailFoodStars"></span>
+              <span class="rating-number fs-6" id="detailFoodReviewsCount">(0 reviews)</span>
+            </div>
+
+            <div class="mb-4">
+              <span class="fs-2 fw-bold text-primary-coffee" id="detailFoodPrice">₹0.00</span>
+              <span class="badge bg-success-subtle text-success ms-2 px-3 py-1 rounded-pill" id="detailFoodAvailability">In Stock</span>
+            </div>
+
+            <p class="text-muted mb-4 lead" id="detailFoodDesc">Detailed item description here...</p>
+
+            <div class="row g-3 align-items-center mb-5">
+              <div class="col-12">
+                <button class="btn btn-accent px-4 py-3 w-100 fw-semibold d-flex align-items-center justify-content-center fs-5" id="detailOrderNowBtn">
+                  <i class="bi bi-cart-check me-2 fs-4"></i> Order Now
+                </button>
+              </div>
+            </div>
+
+            <div class="border-top pt-4 mt-auto">
+              <div class="row text-center g-3">
+                <div class="col-4 border-end">
+                  <i class="bi bi-shield-check text-primary-coffee fs-3"></i>
+                  <p class="small text-muted mb-0 mt-1">100% Hygienic</p>
+                </div>
+                <div class="col-4 border-end">
+                  <i class="bi bi-truck text-primary-coffee fs-3"></i>
+                  <p class="small text-muted mb-0 mt-1">30 Mins Delivery</p>
+                </div>
+                <div class="col-4">
+                  <i class="bi bi-box-seam text-primary-coffee fs-3"></i>
+                  <p class="small text-muted mb-0 mt-1">Eco-Packaging</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Foods Section -->
+      <section class="mt-5 pt-5 border-top">
+        <h3 class="fw-bold text-primary-coffee mb-4">Related Delicious Dishes</h3>
+        <div class="row row-cols-1 row-cols-md-4 g-4" id="relatedFoodsGrid">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-custom">
+    <div class="container text-center small">
+      <p class="mb-0">&copy; 2026 The Comfort Corner Cafe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Direct Checkout Modal -->
+  <div class="modal fade" id="directOrderModal" tabindex="-1" aria-labelledby="directOrderLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: var(--border-radius-lg);">
+        <div class="modal-header bg-primary-coffee text-white">
+          <h5 class="modal-title fw-bold" id="directOrderLabel"><i class="bi bi-cart-check me-2"></i> Quick Order Checkout</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="directOrderForm">
+          <div class="modal-body p-4">
+            <div class="row g-4">
+              <!-- Dish Details Column -->
+              <div class="col-md-5">
+                <div class="text-center p-3 border rounded h-100 bg-light-subtle">
+                  <img src="" id="modalFoodImg" alt="Food Image" class="modal-checkout-food-img mb-3">
+                  <span class="badge bg-primary-soft text-primary-coffee px-3 py-1 rounded-pill fw-semibold mb-2" id="modalFoodCategory">Category</span>
+                  <h5 class="fw-bold text-primary-coffee mb-1" id="modalFoodName">Dish Name</h5>
+                  <h4 class="fw-bold text-accent-coffee mb-0" id="modalFoodPrice">₹0.00</h4>
+                  
+                  <div class="mt-4 pt-3 border-top">
+                    <label class="form-label small text-muted fw-semibold">Quantity</label>
+                    <div class="input-group justify-content-center" style="max-width: 140px; margin: 0 auto;">
+                      <button class="btn btn-outline-coffee" type="button" id="modalQtyMinus"><i class="bi bi-dash"></i></button>
+                      <input type="text" class="form-control text-center fw-bold" id="modalQty" value="1" readonly>
+                      <button class="btn btn-outline-coffee" type="button" id="modalQtyPlus"><i class="bi bi-plus"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Delivery Form Column -->
+              <div class="col-md-7">
+                <h6 class="fw-bold text-primary-coffee mb-3 border-bottom pb-2">Delivery Details</h6>
+                
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label class="form-label small text-muted">Recipient Name</label>
+                    <input type="text" class="form-control form-control-sm" id="modalName" required>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label small text-muted">Phone Number</label>
+                    <input type="tel" class="form-control form-control-sm" id="modalPhone" required>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small text-muted d-flex justify-content-between align-items-center">
+                      <span>Delivery Address / Location</span>
+                      <button type="button" class="btn btn-sm gps-detect-btn px-2.5 py-1 rounded" id="modalGpsBtn">
+                        <i class="bi bi-geo-alt-fill me-1"></i> Detect Location
+                      </button>
+                    </label>
+                    <textarea class="form-control form-control-sm" id="modalLocation" rows="2" required placeholder="Enter street address or use GPS Location..."></textarea>
+                  </div>
+                </div>
+
+                <h6 class="fw-bold text-primary-coffee mt-4 mb-3 border-bottom pb-2">Payment Option</h6>
+                <div class="d-flex gap-3 flex-wrap mb-3">
+                  <div class="form-check">
+                    <input class="form-check-input modal-payment-radio" type="radio" name="modalPaymentOption" id="mPayCod" value="COD" checked>
+                    <label class="form-check-label small text-dark fw-medium" for="mPayCod">Cash on Delivery (COD)</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input modal-payment-radio" type="radio" name="modalPaymentOption" id="mPayCard" value="Card">
+                    <label class="form-check-label small text-dark fw-medium" for="mPayCard">Card Payment</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input modal-payment-radio" type="radio" name="modalPaymentOption" id="mPayUpi" value="UPI">
+                    <label class="form-check-label small text-dark fw-medium" for="mPayUpi">UPI ID</label>
+                  </div>
+                </div>
+
+                <!-- Collapsible Card Inputs -->
+                <div class="row g-2 bg-light p-3 rounded border mb-3 d-none" id="modalCardInputs">
+                  <div class="col-12">
+                    <input type="text" class="form-control form-control-sm" placeholder="Cardholder Name" id="mCardName">
+                  </div>
+                  <div class="col-12">
+                    <input type="text" class="form-control form-control-sm" placeholder="Card Number" id="mCardNumber">
+                  </div>
+                  <div class="col-6">
+                    <input type="text" class="form-control form-control-sm" placeholder="Expiry MM/YY" id="mCardExpiry">
+                  </div>
+                  <div class="col-6">
+                    <input type="password" class="form-control form-control-sm" placeholder="CVV" id="mCardCvv">
+                  </div>
+                </div>
+
+                <!-- Collapsible UPI Inputs -->
+                <div class="bg-light p-3 rounded border mb-3 d-none" id="modalUpiInputs">
+                  <input type="text" class="form-control form-control-sm" placeholder="username@upi" id="mUpiVpa">
+                </div>
+
+                <!-- Pricing Summary aggregation -->
+                <div class="checkout-price-box p-3 mt-3">
+                  <div class="d-flex justify-content-between small text-muted mb-1">
+                    <span>Subtotal:</span>
+                    <span id="modalSubtotal">₹0.00</span>
+                  </div>
+                  <div class="d-flex justify-content-between small text-muted mb-1">
+                    <span>GST (5%):</span>
+                    <span id="modalTax">₹0.00</span>
+                  </div>
+                  <div class="d-flex justify-content-between small text-muted mb-2">
+                    <span>Delivery Charges:</span>
+                    <span id="modalDelivery">₹40.00</span>
+                  </div>
+                  <div class="d-flex justify-content-between fw-bold text-dark border-top pt-2">
+                    <span>Total Amount:</span>
+                    <span class="text-primary-coffee fs-5" id="modalTotal">₹0.00</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-accent px-4 py-2">Confirm & Place Order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Notification Modal -->
+  <div class="modal fade" id="orderSuccessModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-body text-center p-5">
+          <div class="mb-4">
+            <i class="bi bi-check-circle-fill text-success" style="font-size: 4.5rem;"></i>
+          </div>
+          <h3 class="fw-bold text-primary-coffee">Order Placed Successfully!</h3>
+          <p class="text-muted mt-2">Your breakfast delights are on their way. Order ID: <span class="fw-bold text-dark" id="successOrderId">CAF-XXXX</span></p>
+          <div class="mt-4 d-flex gap-3">
+            <a href="history.html" class="btn btn-coffee w-50 py-2 fw-semibold">Track Order</a>
+            <a href="index.html" class="btn btn-outline-coffee w-50 py-2 fw-semibold">Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Application JS Core -->
+  <script src="js/main.js"></script>
+
+  <!-- Details Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const foodId = parseInt(urlParams.get('id')) || 1;
+
+      const db = JSON.parse(localStorage.getItem("food_db") || "[]");
+      const foodItem = db.find(f => f.id === foodId);
+
+      if (!foodItem) {
+        window.location.href = "menu.html";
+        return;
+      }
+
+      // Populate Elements
+      document.title = `${foodItem.name} - The Comfort Corner Cafe`;
+      document.getElementById("headerFoodName").textContent = foodItem.name;
+      document.getElementById("breadcrumbFoodName").textContent = foodItem.name;
+      document.getElementById("detailFoodName").textContent = foodItem.name;
+      document.getElementById("detailFoodImage").src = foodItem.image;
+      document.getElementById("detailFoodImage").alt = foodItem.name;
+      document.getElementById("detailFoodCategory").textContent = foodItem.category;
+      document.getElementById("detailFoodPrice").textContent = `₹${foodItem.price.toFixed(2)}`;
+      document.getElementById("detailFoodDesc").textContent = foodItem.desc;
+      
+      const tagEl = document.getElementById("detailFoodTag");
+      if (foodItem.tag) {
+        tagEl.textContent = foodItem.tag;
+        tagEl.style.display = "inline-block";
+      } else {
+        tagEl.style.display = "none";
+      }
+
+      const availEl = document.getElementById("detailFoodAvailability");
+      if (foodItem.available) {
+        availEl.textContent = "In Stock";
+        availEl.className = "badge bg-success-subtle text-success ms-2 px-3 py-1 rounded-pill";
+      } else {
+        availEl.textContent = "Out of Stock";
+        availEl.className = "badge bg-danger-subtle text-danger ms-2 px-3 py-1 rounded-pill";
+        document.getElementById("detailOrderNowBtn").disabled = true;
+      }
+
+      document.getElementById("detailFoodReviewsCount").textContent = `(${foodItem.reviewsCount} reviews)`;
+      document.getElementById("detailFoodStars").innerHTML = Array.from({length: 5}, (_, i) => 
+        `<i class="bi ${i < Math.floor(foodItem.rating) ? 'bi-star-fill' : 'bi-star'}"></i>`
+      ).join('');
+
+      // Wire Direct Order Now button
+      document.getElementById("detailOrderNowBtn").addEventListener("click", () => {
+        openDirectOrderModal(foodItem.id);
+      });
+
+      // Render Related Foods
+      const relatedGrid = document.getElementById("relatedFoodsGrid");
+      if (relatedGrid) {
+        const related = db.filter(f => f.category === foodItem.category && f.id !== foodItem.id).slice(0, 4);
+        if (related.length === 0) {
+          relatedGrid.innerHTML = '<div class="col-12"><p class="text-muted">No other items in this category.</p></div>';
+        } else {
+          relatedGrid.innerHTML = related.map(item => `
+            <div class="col">
+              <div class="food-card">
+                <div class="food-image-wrapper">
+                  <img src="${item.image}" alt="${item.name}">
+                  <span class="badge-status ${item.available ? 'badge-available' : 'badge-unavailable'}">${item.available ? 'Available' : 'Out of Stock'}</span>
+                </div>
+                <div class="food-body">
+                  <a href="detail.html?id=${item.id}" class="food-title">${item.name}</a>
+                  <div class="food-category">${item.category}</div>
+                  <div class="food-footer d-flex align-items-center justify-content-between mt-auto">
+                    <span class="food-price">₹${item.price.toFixed(2)}</span>
+                    <a href="detail.html?id=${item.id}" class="btn btn-outline-coffee btn-sm px-3 rounded-pill">
+                      View
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+    });
+  </script>
+</body>
+</html>
